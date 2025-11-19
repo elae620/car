@@ -1,0 +1,67 @@
+<div class="container"> 
+<h2>Modifier une voiture</h2>   
+<form> 
+<div class="col-sm-2 col-md-2 col-lg-2"> 
+<label>Identifiant</label> 
+<input type="number" class="form-control" [(ngModel)]="vCourante.id" name="num" read only> 
+</div> 
+ <div class="col-sm-4 col-md-4 col-lg-4" > 
+   <label>Matricule</label> 
+   <input type="text" class="form-control" [(ngModel)]="vCourante.imm" 
+name="matricule"> 
+  </div> 
+  <div class="col-sm-4 col-md-4 col-lg-4"> 
+<label>Marque</label> 
+<select class="form-control form-control-lg" [(ngModel)]= "idModified" 
+name="idModified"> 
+@for (f of tab_fabric ; track f){ 
+<option [value]="f.idM"> {{f.designation}} </option>   } 
+</select>                      
+</div> 
+  <div class="col-sm-4 col-md-4 col-lg-4" > 
+   <label>Modèle</label> 
+   <input type="text" class="form-control" [(ngModel)]="vCourante.modele" 
+name="modele"> 
+  </div> 
+  <div class="col-sm-4 col-md-4 col-lg-4"> 
+   <label>Couleur</label> 
+   <select class="form-control form-control-lg" [(ngModel)]="vCourante.couleur" 
+name="couleur" > 
+    @for (c of tab_color; track c) { 
+    <option [value]="c"> {{c}} </option> 
+    } 
+   </select> 
+  </div> 
+  <div class="col-sm-2 col-md-2 col-lg-2"> 
+   <label>Nombre de chevaux fiscaux</label> 
+   <input type="number" class="form-control" [(ngModel)]="vCourante.nbCh" 
+name="nbCh"> 
+  </div> 
+  <div class="col-sm-4 col-md-4 col-lg-4"> 
+   <label>Carburant</label> 
+   <input type="text" class="form-control" [(ngModel)]="vCourante.carburant" 
+name="carburant"> 
+  </div> 
+  <div class="col-sm-4 col-md-4 col-lg-4"> 
+   <label>Date de 1ère circulation</label> 
+   <input type="date" class="form-control" [(ngModel)]="vCourante.dateCircul" [value]="vCourante.dateCircul | date:'yyyy-MM-dd'"
+name="dateCircul"> 
+  </div> 
+  <div class=" col-sm-4 col-md-4 col-lg-4"> 
+   <label>Prix (DT)</label> 
+   <input type="number" class="form-control" [(ngModel)]="vCourante.prix" 
+name="prix"> 
+  </div> 
+  <div class="col-sm-4 col-md-4 col-lg-4"> 
+    <label>Disponible</label> 
+    <select class="form-control form-control-lg" [(ngModel)]="vCourante.disp" 
+name="disp"> 
+      <option [value]="true"> Oui </option> 
+      <option [value]="false"> Non </option> 
+    </select> 
+  </div><br> 
+  <div class="mt-8"> 
+   <button type="submit" class="btn btn-success" (click)="modifVoiture()"> 
+Modifier</button> 
+  </div> 
+ </form> 

@@ -1,0 +1,67 @@
+<div class="container"> 
+    <div class="card shadow mb-4">                
+        <div class="card-body"> 
+            <h1>Liste des voitures</h1> 
+            <table width="100%"> 
+                <thead>
+                    <tr> 
+                        <th>ID</th> 
+                        <th>Matricule</th> 
+                        <th>Marque</th>
+                        <th>Modele</th> 
+                        <th>Couleur</th> 
+                        <th>Nb chevaux</th> 
+                        <th>Carburant</th> 
+                        <th>Date 1ère circulation</th> 
+                        <th>Prix</th> 
+                        <th>Disponible</th> 
+                        <th>Catégorie</th>
+                        <th>Action</th>
+                    </tr>
+                </thead> 
+                <tbody>
+                @for (v of tab_voiture; track v.id) { 
+                    <tr > 
+                        <td>{{v.id}}</td> 
+                        <td>{{v.imm}}</td> 
+                        <td>{{v.fabricant.designation}}</td>
+                        <td>{{v.modele | uppercase}}</td> 
+                        <td>{{v.couleur}}</td> 
+                        <td>{{v.nbCh}}</td> 
+                        <td>{{v.dateCircul  | date:'dd/MM/yyyy'}}</td> 
+                        <td>{{v.carburant}}</td> 
+                        <td>{{v.prix  | number : '1.3'}}</td>
+                        
+                        <td>{{toString(v.disp)}}</td> 
+                        
+                            @if(v.prix>=200){
+                            <td [ngStyle]="luxeStyle" >Luxe </td>
+                        }@else{
+                            @if(80>=v.prix){
+                                <td [ngStyle]="comStyle">Commerciale</td>
+                            }@else{
+                               <td>-</td> 
+                        }}
+                    
+                        <td>
+                         <a class="btn btn-danger" (click)="suppVoiture(v)">
+                         <img src="delete.png" height="32" width="32"> 
+                         </a>
+
+                        <a class="btn btn-warning" [routerLink]="['/updateVoiture',v.id]">
+                         <img src="edit.png" height="32" width="32"> 
+                        </a>
+
+                        </td> 
+                    </tr>         
+                } 
+                @empty {  
+                    <tr> 
+                        <td colspan='8'>Aucune voiture</td> 
+                    </tr> 
+                }                      
+                </tbody>  
+            </table> 
+        </div> 
+    </div> 
+</div> 

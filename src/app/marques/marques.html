@@ -1,0 +1,43 @@
+<div class="container"> 
+    <div class="card shadow mb-4">                
+        <div class="card-body"> 
+            <h1>Liste des Marques</h1> 
+            <table width="100%"> 
+                <thead>
+                    <tr> 
+                        <th>ID</th> 
+                        <th>Marque</th> 
+                        <th>logo</th>
+                        <th>Payes</th>   
+                        <th>Action</th>
+                    </tr>
+                </thead> 
+                <tbody>
+                @for (v of tab_Marque; track v.idM) { 
+                    <tr > 
+                        <td>{{v.idM}}</td> 
+                        <td>{{v.designation}}</td> 
+                        <td>{{v.logo}}</td>
+                        <td>{{v.pays}}</td> 
+                        <td>
+                         <a class="btn btn-danger" (click)="suppMarque(v)">
+                         <img src="delete.png" height="32" width="32"> 
+                         </a>
+
+                        <a class="btn btn-warning" [routerLink]="['/updateMarque',v.idM]">
+                         <img src="edit.png" height="32" width="32"> 
+                        </a>
+
+                        </td> 
+                    </tr>         
+                } 
+                @empty {  
+                    <tr> 
+                        <td colspan='8'>Aucune Marque</td> 
+                    </tr> 
+                }                      
+                </tbody>  
+            </table> 
+        </div> 
+    </div> 
+</div> 

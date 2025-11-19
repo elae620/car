@@ -1,0 +1,72 @@
+<div class="container">
+ <h2>Ajouter une voiture</h2>
+ <form >
+ <div class="col-sm-2 col-md-2 col-lg-2">
+ <label>Identifiant</label>
+ <input type="number" class="form-control" [(ngModel)]="newVoiture.id"
+name="id">
+ </div>
+ <div class="col-sm-4 col-md-4 col-lg-4" >
+ <label>Matricule</label>
+ <input type="text" class="form-control" [(ngModel)]="newVoiture.imm"
+name="imm">
+ </div>
+  <div class="col-sm-4 col-md-4 col-lg-4"> 
+<label>Marque</label> 
+<select 
+class="form-control 
+form-control-lg" [(ngModel)]= "newId" 
+name="newId"> 
+@for (f of tab_fabricant ; track f){ 
+<option [value]="f.idM"> {{f.designation}} </option>   } 
+</select>                      
+</div> 
+ <div class="col-sm-4 col-md-4 col-lg-4" >
+ <label>Modèle</label>
+ <input type="text" class="form-control" [(ngModel)]="newVoiture.modele"
+name="modele">
+ </div>
+  <div class="col-sm-4 col-md-4 col-lg-4" >
+ <label>Prix</label>
+ <input type="number" class="form-control" [(ngModel)]="newVoiture.prix"
+name="prix">
+ </div>
+ <div class="col-sm-4 col-md-4 col-lg-4">
+ <label>Couleur</label>
+ <select class="form-control form-control-lg" [(ngModel)]="newVoiture.couleur"
+name="couleur" >
+ @for (elem of tab_color;track elem) {
+ <option [value]=elem> {{elem}}</option>
+ }
+ </select>
+ </div> 
+  <div class="col-sm-2 col-md-2 col-lg-2">
+ <label>Nombre de chevaux fiscaux</label>
+ <input type="number" class="form-control" [(ngModel)]="newVoiture.nbCh"
+name="nbCh">
+ </div>
+ <div class="col-sm-4 col-md-4 col-lg-4">
+ <label>Carburant</label>
+ <input type="text" class="form-control" [(ngModel)]="newVoiture.carburant"
+name="carburant">
+ </div>
+ <div class="col-sm-4 col-md-4 col-lg-4">
+ <label>Date de 1ère circulation</label>
+ <input type="date" class="form-control" [(ngModel)]="newVoiture.dateCircul"
+name="dateCircul">
+ </div>
+ <div class="col-sm-4 col-md-4 col-lg-4">
+ <label>Disponible</label>
+ <select class="form-control form-control-lg" [(ngModel)]="newVoiture.disp"
+name="disp">
+ <option [value]="true"> Oui </option>
+ <option [value]="false"> Non </option>
+ </select>
+ </div><br>
+
+ <div class="mt-8">
+ <button type="submit" class="btn btn-success" (click)="ajouterVoiture()">
+Ajouter</button>
+ </div>
+ </form>
+</div> 

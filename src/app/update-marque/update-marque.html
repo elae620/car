@@ -1,0 +1,29 @@
+<div class="container"> 
+<h2>Modifier une Marque</h2>   
+<form > 
+<div class="col-sm-2 col-md-2 col-lg-2"> 
+<label>Identifiant</label> 
+<input type="number" class="form-control" [(ngModel)]="mCourante.idM" name="num" read only> 
+</div> 
+ <div class="col-sm-4 col-md-4 col-lg-4" > 
+   <label>Nom Marque</label> 
+   <input type="text" class="form-control" [(ngModel)]="mCourante.designation" 
+name="designation"> 
+  </div> 
+    <div class="col-sm-4 col-md-4 col-lg-4" > 
+   <label>Logo</label> 
+   <input type="text" class="form-control" [(ngModel)]="mCourante.logo" 
+name="logo"> 
+  </div> 
+  <div class="col-sm-4 col-md-4 col-lg-4" > 
+   <label>Pays</label> 
+   <input type="text" class="form-control" [(ngModel)]="mCourante.pays" 
+name="payes"> 
+  </div> 
+  
+  <div class="mt-8"> 
+   <button type="submit" class="btn btn-success" (click)="modifMarque()"> 
+Modifier</button> 
+  </div> 
+ </form> 
+</div>  
